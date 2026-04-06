@@ -1,0 +1,35 @@
+<Project>
+  <!--
+    ╔══════════════════════════════════════════════════════════════════════╗
+    ║  Windows MAX_PATH (260 chars) workaround                           ║
+    ║                                                                    ║
+    ║  WPF builds generate intermediate files with long random suffixes  ║
+    ║  (e.g. ServerHealthAudit_nayja23c_wpftmp.genruntimeconfig.cache).  ║
+    ║  If the repository is cloned into a deeply-nested directory these  ║
+    ║  paths can exceed the Windows 260-character limit and the build    ║
+    ║  will fail.                                                        ║
+    ║                                                                    ║
+    ║  This file redirects ALL build artefacts to a short, fixed path   ║
+    ║  under %USERPROFILE%\.sha-build\ so the build succeeds regardless  ║
+    ║  of where the repository lives on disk.                           ║
+    ║                                                                    ║
+    ║  The redirect is skipped on CI (CI=true) and on non-Windows hosts ║
+    ║  where MAX_PATH is not a concern.                                  ║
+    ╚══════════════════════════════════════════════════════════════════════╝
+  -->
+
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' and '$(CI)' != 'true'">
+    <!--
+      Place all intermediate (obj/) and final (bin/) outputs in a short
+      path under the user profile directory, e.g.:
+        C:\Users\Maruf\.sha-build\obj\ServerHealthAudit\
+        C:\Users\Maruf\.sha-build\bin\ServerHealthAudit\
+
+      MSBuildProjectName is automatically set to the project file name
+      without extension, so each project gets its own sub-directory.
+    -->
+    <BaseIntermediateOutputPath>$(USERPROFILE)\.sha-build\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(USERPROFILE)\.sha-build\bin\$(MSBuildProjectName)\</BaseOutputPath>
+  </PropertyGroup>
+
+</Project>

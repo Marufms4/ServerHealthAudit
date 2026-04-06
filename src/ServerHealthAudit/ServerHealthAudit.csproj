@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ServerHealthAudit</RootNamespace>
+    <AssemblyName>ServerHealthAudit</AssemblyName>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Description>Real-time server performance monitoring dashboard</Description>
+    <Company>ServerHealthAudit</Company>
+    <Product>ServerHealthAudit</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM toolkit for ObservableProperty, RelayCommand, INotifyPropertyChanged -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+
+    <!-- SQLite for historical metric storage -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.4" />
+
+    <!-- LiveCharts2 for real-time charts -->
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc3" />
+
+    <!-- PDF report generation -->
+    <PackageReference Include="QuestPDF" Version="2024.3.5" />
+
+    <!-- WMI helpers for advanced metrics -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+
+    <!-- Dependency injection container -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Styles.xaml"/>
+  </ItemGroup>
+
+</Project>

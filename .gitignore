@@ -1,0 +1,49 @@
+## .NET / C# build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.ncb
+*.sdf
+*.opensdf
+*.psess
+*.vsp
+*.vspx
+
+## User-specific files
+*.rsuser
+*.userosscache
+*.userprefs
+
+## NuGet packages (restore via dotnet restore)
+*.nupkg
+*.snupkg
+**/packages/
+!**/packages/build/
+nuget.exe
+.nuget/
+
+## OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Rider
+.idea/
+*.DotSettings.user
+
+## SQLite database (runtime artifact)
+*.db
+*.db-shm
+*.db-wal
+
+## Publish output
+publish/
+
+## Short-path build redirect (see Directory.Build.props)
+## These directories are created at %USERPROFILE%\.sha-build\, not inside the repo,
+## but exclude them here in case a developer sets a custom BaseIntermediateOutputPath
+## that resolves inside the working tree.
+build/
+.sha-build/
