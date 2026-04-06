@@ -175,6 +175,59 @@ CREATE TABLE MetricRecords (
 
 ---
 
+## 🔧 Troubleshooting
+
+### Build fails with "path exceeds the OS max path limit" (Windows MAX_PATH)
+
+**Symptom:**
+
+```
+The expression "[MSBuild]::NormalizePath(...ServerHealthAudit_nayja23c_wpftmp.genruntimeconfig.cache)"
+cannot be evaluated. Path … exceeds the OS max path limit. The fully qualified file name must be less
+than 260 characters.
+```
+
+**Why it happens:** Windows limits file paths to 260 characters by default. WPF builds generate
+temporary intermediate files with long auto-generated names (e.g. `ServerHealthAudit_nayja23c_wpftmp.*`).
+If the repository is cloned into a deeply nested folder (such as a ZIP extracted to
+`Downloads\ServerHealthAudit-copilot-create-performance-monitoring-dashboard\ServerHealthAudit-copilot-create-performance-monitoring-dashboard\`)
+the combined path length exceeds 260 characters.
+
+**Fix A — Automatic (already applied in this repo):**
+
+`Directory.Build.props` at the repository root redirects all `obj/` and `bin/` build artefacts to:
+
+```
+%USERPROFILE%\.sha-build\obj\ServerHealthAudit\
+%USERPROFILE%\.sha-build\bin\ServerHealthAudit\
+```
+
+This short, fixed path is independent of where the repository lives on disk. The redirect is
+automatically active on Windows (skipped on CI and non-Windows). **No manual action required** —
+just build normally.
+
+**Fix B — Enable Windows Long Paths system-wide:**
+
+If you prefer build outputs to stay next to the source, enable Long Path support in Windows:
+
+1. Open **PowerShell as Administrator** and run:
+   ```powershell
+   Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' `
+                    -Name LongPathsEnabled -Value 1
+   ```
+2. Restart your machine (or sign out and back in).
+3. Ensure `.NET SDK 6+` is installed — it is already Long Path–aware.
+
+**Fix C — Clone to a shorter path:**
+
+Clone the repository into a directory with a short path, e.g.:
+
+```powershell
+git clone https://github.com/Marufms4/ServerHealthAudit.git C:\Dev\SHA
+```
+
+---
+
 ## 🎨 UI Screenshots
 
 > Launch the app – it auto-starts monitoring on first open.  
