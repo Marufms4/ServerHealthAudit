@@ -119,7 +119,11 @@ public sealed class MetricsService : IMetricsService
 
             var elapsed = (int)(DateTime.UtcNow - start).TotalMilliseconds;
             var delay = Math.Max(0, intervalMs - elapsed);
-            await Task.Delay(delay, token).ContinueWith(_ => { }); // swallow cancellation
+            if (delay > 0)
+            {
+                try { await Task.Delay(delay, token); }
+                catch (OperationCanceledException) { break; }
+            }
         }
     }
 

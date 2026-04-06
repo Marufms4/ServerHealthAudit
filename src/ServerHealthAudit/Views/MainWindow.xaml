@@ -337,7 +337,7 @@
                             <TextBlock Text="Active Alerts" Style="{StaticResource SectionHeader}" Margin="0"/>
                             <Button Content="Clear All" Margin="16,0,0,0" Height="28"
                                     Style="{StaticResource DangerButton}" FontSize="11"
-                                    Command="{Binding ApplyThresholdsCommand}"/>
+                                    Command="{Binding ClearAllAlertsCommand}"/>
                         </StackPanel>
 
                         <!-- Threshold settings -->

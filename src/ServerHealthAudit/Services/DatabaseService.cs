@@ -116,7 +116,7 @@ public sealed class DatabaseService : IDatabaseService
             result.Add(new MetricRecord
             {
                 Id = reader.GetInt64(0),
-                Timestamp = DateTime.Parse(reader.GetString(1)),
+                Timestamp = DateTime.Parse(reader.GetString(1), null, System.Globalization.DateTimeStyles.RoundtripKind),
                 CpuUsagePercent = reader.GetDouble(2),
                 RamUsagePercent = reader.GetDouble(3),
                 UsedRamBytes = reader.GetInt64(4),

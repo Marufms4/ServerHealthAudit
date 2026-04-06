@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -163,6 +164,16 @@ public sealed partial class MainViewModel : BaseViewModel
         StatusMessage = "Alert thresholds updated";
     }
 
+    [RelayCommand]
+    private void ClearAllAlerts()
+    {
+        _alertService.ClearAll();
+        Alerts.Clear();
+        HasAlert = false;
+        LatestAlert = null;
+        StatusMessage = "All alerts cleared";
+    }
+
     // ── Constructor ───────────────────────────────────────────────────────────
 
     public MainViewModel(
@@ -303,12 +314,15 @@ public sealed partial class MainViewModel : BaseViewModel
         // Alert evaluation
         _alertService.Evaluate(metrics);
 
-        // Persist every DbSaveIntervalSeconds
+        // Persist every DbSaveIntervalSeconds (fire-and-forget with logged exceptions)
         _dbSaveCounter++;
         if (_dbSaveCounter >= DbSaveIntervalSeconds)
         {
             _dbSaveCounter = 0;
-            _ = _dbService.SaveMetricAsync(metrics);
+            var snapshot = metrics;
+            _ = _dbService.SaveMetricAsync(snapshot).ContinueWith(
+                t => Debug.WriteLine($"[MainViewModel] DB save failed: {t.Exception?.Message}"),
+                System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
         }
     }
 
