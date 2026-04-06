@@ -1,0 +1,279 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ═══════════════════════════════════════════════════
+         COLOUR PALETTE  (Catppuccin-inspired dark theme)
+    ═══════════════════════════════════════════════════ -->
+    <Color x:Key="BgBase">#1e1e2e</Color>
+    <Color x:Key="BgMantle">#181825</Color>
+    <Color x:Key="BgSurface0">#313244</Color>
+    <Color x:Key="BgSurface1">#45475a</Color>
+    <Color x:Key="TextPrimary">#cdd6f4</Color>
+    <Color x:Key="TextSecondary">#a6adc8</Color>
+    <Color x:Key="Accent">#89b4fa</Color>
+    <Color x:Key="Green">#a6e3a1</Color>
+    <Color x:Key="Yellow">#f9e2af</Color>
+    <Color x:Key="Red">#f38ba8</Color>
+    <Color x:Key="Purple">#cba6f7</Color>
+
+    <SolidColorBrush x:Key="BrBgBase"     Color="{StaticResource BgBase}"/>
+    <SolidColorBrush x:Key="BrBgMantle"   Color="{StaticResource BgMantle}"/>
+    <SolidColorBrush x:Key="BrBgSurface0" Color="{StaticResource BgSurface0}"/>
+    <SolidColorBrush x:Key="BrBgSurface1" Color="{StaticResource BgSurface1}"/>
+    <SolidColorBrush x:Key="BrText"       Color="{StaticResource TextPrimary}"/>
+    <SolidColorBrush x:Key="BrTextSub"    Color="{StaticResource TextSecondary}"/>
+    <SolidColorBrush x:Key="BrAccent"     Color="{StaticResource Accent}"/>
+    <SolidColorBrush x:Key="BrGreen"      Color="{StaticResource Green}"/>
+    <SolidColorBrush x:Key="BrYellow"     Color="{StaticResource Yellow}"/>
+    <SolidColorBrush x:Key="BrRed"        Color="{StaticResource Red}"/>
+
+    <!-- ═══════════════════════════════════════════════════
+         WINDOW & ROOT
+    ═══════════════════════════════════════════════════ -->
+    <Style TargetType="Window" x:Key="DarkWindowStyle">
+        <Setter Property="Background" Value="{StaticResource BrBgBase}"/>
+        <Setter Property="Foreground" Value="{StaticResource BrText}"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         CARD STYLE
+    ═══════════════════════════════════════════════════ -->
+    <Style x:Key="CardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BrBgSurface0}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="20"/>
+        <Setter Property="Margin" Value="6"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="2" Color="Black" Opacity="0.4"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         TYPOGRAPHY
+    ═══════════════════════════════════════════════════ -->
+    <Style x:Key="BigMetricText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="36"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource BrText}"/>
+    </Style>
+
+    <Style x:Key="LabelText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{StaticResource BrTextSub}"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+
+    <Style x:Key="SectionHeader" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource BrAccent}"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <Style x:Key="SubtleText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource BrTextSub}"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         BUTTONS
+    ═══════════════════════════════════════════════════ -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="Background" Value="#1e66f5"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="18,8"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3b82f6"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" Value="#1d4ed8"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="#475569"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="Background" Value="#dc2626"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#ef4444"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="Background" Value="#16a34a"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#22c55e"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         PROGRESS BAR
+    ═══════════════════════════════════════════════════ -->
+    <Style x:Key="MetricProgressBar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="Background" Value="{StaticResource BrBgSurface1}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid>
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"/>
+                        <Border x:Name="PART_Track" CornerRadius="4"/>
+                        <Border x:Name="PART_Indicator"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="4"
+                                HorizontalAlignment="Left"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         LISTVIEW / DATAGRID  (dark)
+    ═══════════════════════════════════════════════════ -->
+    <Style TargetType="DataGrid">
+        <Setter Property="Background" Value="{StaticResource BrBgSurface0}"/>
+        <Setter Property="Foreground" Value="{StaticResource BrText}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BrBgSurface1}"/>
+        <Setter Property="RowBackground" Value="{StaticResource BrBgSurface0}"/>
+        <Setter Property="AlternatingRowBackground" Value="{StaticResource BrBgMantle}"/>
+        <Setter Property="ColumnHeaderStyle">
+            <Setter.Value>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#1e66f5"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="8,6"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="DataGridRow">
+        <Setter Property="Foreground" Value="{StaticResource BrText}"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BrBgSurface1}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="Foreground" Value="{StaticResource BrText}"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#3b82f6"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         SCROLLBAR  (slim dark)
+    ═══════════════════════════════════════════════════ -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="{StaticResource BrBgMantle}"/>
+        <Setter Property="Width" Value="6"/>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         TAB CONTROL
+    ═══════════════════════════════════════════════════ -->
+    <Style TargetType="TabControl">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <Style TargetType="TabItem">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource BrTextSub}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="tab" Background="Transparent"
+                            BorderThickness="0,0,0,3"
+                            BorderBrush="Transparent"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter x:Name="content"
+                                          ContentSource="Header"
+                                          HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="tab" Property="BorderBrush" Value="{StaticResource BrAccent}"/>
+                            <Setter TargetName="content" Property="TextElement.Foreground" Value="{StaticResource BrAccent}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="content" Property="TextElement.Foreground" Value="{StaticResource BrText}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════
+         TEXTBOX  (dark)
+    ═══════════════════════════════════════════════════ -->
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource BrBgSurface0}"/>
+        <Setter Property="Foreground" Value="{StaticResource BrText}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BrBgSurface1}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource BrText}"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Slider dark style -->
+    <Style TargetType="Slider">
+        <Setter Property="Foreground" Value="{StaticResource BrAccent}"/>
+    </Style>
+
+</ResourceDictionary>
